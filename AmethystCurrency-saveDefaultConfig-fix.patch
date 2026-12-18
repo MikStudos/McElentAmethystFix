@@ -1,0 +1,13 @@
+*** Begin Patch
+*** Update File: src/main/java/com/steelrework/amethyst/AmethystCurrencyPlugin.java
+@@
+-        saveDefaultConfig();
++        // No bundled config.yml exists; saveDefaultConfig() would throw
++        // "Resource config.yml not found" and prevent the plugin from enabling.
++        // getConfig() will still load an existing config and onDisable() saves it.
++        if (!getDataFolder().exists() && !getDataFolder().mkdirs()) {
++            getLogger().severe("Не удалось создать папку данных AmethystCurrency.");
++            getServer().getPluginManager().disablePlugin(this);
++            return;
++        }
+*** End Patch
