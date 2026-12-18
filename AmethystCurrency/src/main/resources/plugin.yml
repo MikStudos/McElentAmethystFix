@@ -1,0 +1,22 @@
+name: AmethystCurrency
+version: 1.1.0
+main: com.steelrework.amethyst.AmethystCurrencyPlugin
+api-version: '1.21'
+softdepend: [PlaceholderAPI]
+author: Mcelent
+description: Валюта аметистов для сервера Mcelent
+commands:
+  ecoams:
+    description: Выдать или списать аметисты
+    usage: /ecoams <ник> <количество> или /ecoams take <ник> <количество>
+    permission: amethyst.admin
+  balanceams:
+    description: Показать баланс аметистов
+    usage: /balanceams
+  amethyst:
+    description: Управление валютой аметистов
+    usage: /amethyst take <ник> <количество>
+permissions:
+  amethyst.admin:
+    description: Управление валютой аметистов
+    default: op
